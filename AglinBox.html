@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anonymous Chat Group</title>
+    <link rel="stylesheet" href="AglinBox.css">
+</head>
+<body>
+    <div class="chat-app">
+        <header class="chat-header">
+            <button class="nav back" aria-label="Back"></button>
+            <div class="header-info">
+                <h3 class="room-name">Fun Friday Group</h3>
+                <span class="group-info">8/20/2020</span>
+            </div>
+            <div class="header-actions">
+                <button class="nav search" aria-label="Search"></button>
+                <button class="nav menu" aria-label="Menu"></button>
+            </div>
+        </header>
+        
+        <main class="chat-messages" id="chatMessages" aria-live="polite">
+            <!-- Messages will be loaded here -->
+        </main>
+        
+        <form class="chat-input" id="chatForm">
+            <input type="text" id="messageInput" placeholder="Type a message" autocomplete="off" aria-label="Message">
+            <button id="attachButton" type="button" aria-label="Attach"></button>
+            <button id="sendButton" type="submit" aria-label="Send"></button>
+        </form>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="AglinBox.js"></script>
+</body>
+</html>

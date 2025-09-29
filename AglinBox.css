@@ -1,0 +1,186 @@
+/* Theme: replace these with ONLY your given colors */
+:root{
+  --color-bg:#f5f6f8;
+  --color-surface:#ffffff;
+  --color-text:#121212;
+  --color-subtext:#9095a1;
+  --color-divider:#eef0f3;
+  --color-primary:#d83a2f; /* red from screenshot */
+  --color-received:#eef2f7; /* light bubble */
+  --color-avatar:#d8dde6;   /* neutral avatar */
+  --color-scroll:#d5d9e1;
+}
+
+/* Reset */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--color-bg);color:var(--color-text)}
+
+/* App shell */
+.chat-app{max-width:420px;height:100vh;margin:0 auto;background:var(--color-surface);display:flex;flex-direction:column;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.08);overflow:hidden}
+
+/* Header */
+.chat-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--color-surface);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--color-divider)}
+.chat-header .nav{width:28px;height:28px;border:none;background:transparent;position:relative;border-radius:50%}
+.chat-header .nav:active{background:rgba(0,0,0,.05)}
+.chat-header .nav.back::before{content:"";position:absolute;inset:0;margin:auto;width:10px;height:10px;border-left:2px solid var(--color-text);border-bottom:2px solid var(--color-text);transform:rotate(45deg)}
+.chat-header .nav.search::before{content:"";position:absolute;inset:0;margin:auto;width:14px;height:14px;border:2px solid var(--color-text);border-radius:50%}
+.chat-header .nav.search::after{content:"";position:absolute;right:6px;bottom:6px;width:7px;height:2px;background:var(--color-text);transform:rotate(45deg);border-radius:2px}
+.chat-header .nav.menu::before{content:"\22EE";font-size:18px;position:absolute;inset:0;display:grid;place-items:center;color:var(--color-text)}
+.room-name{font-size:16px;font-weight:700;color:var(--color-text)}
+.group-info{display:block;font-size:12px;color:var(--color-subtext);margin-top:2px}
+.header-info{flex:1;padding:0 8px}
+.header-actions{display:flex;gap:6px}
+
+/* Messages area */
+.chat-messages{flex:1;overflow:auto;background:var(--color-bg);padding:12px 10px 16px}
+.date-divider{display:flex;align-items:center;gap:10px;margin:8px 0}
+.date-divider::before,.date-divider::after{content:"";flex:1;height:1px;background:var(--color-divider)}
+.date-chip{font-size:11px;color:var(--color-subtext);background:var(--color-surface);border:1px solid var(--color-divider);border-radius:999px;padding:4px 10px}
+
+.message{display:flex;align-items:flex-end;margin:8px 0}
+.message .avatar{width:28px;height:28px;border-radius:50%;background:var(--color-avatar);margin-right:8px;flex:0 0 28px;overflow:hidden}
+.bubble{max-width:72%;padding:10px 12px;border-radius:14px;background:var(--color-received);color:var(--color-text);font-size:13px;line-height:1.35;position:relative}
+.bubble time{display:block;margin-top:6px;font-size:10px;color:#8b92a0}
+
+/* Bubble tails */
+.message.received .bubble{border-bottom-left-radius:4px}
+.message.sent{justify-content:flex-end}
+.message.sent .bubble{background:var(--color-primary);color:#fff;border-bottom-right-radius:4px}
+.message.sent .avatar{display:none}
+
+/* Input bar */
+.chat-input{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid var(--color-divider);background:var(--color-surface)}
+.chat-input input{flex:1;border:none;background:#f3f5f9;border-radius:24px;padding:12px 14px;font-size:14px;outline:none}
+.chat-input button{width:40px;height:40px;border:none;border-radius:50%}
+#attachButton{background:#f0f2f7;color:var(--color-subtext);position:relative}
+#attachButton::before{content:"+";font-weight:700;font-size:20px}
+#sendButton{background:var(--color-primary);color:#fff}
+
+/* Scrollbar (WebKit) */
+.chat-messages::-webkit-scrollbar{width:8px}
+.chat-messages::-webkit-scrollbar-thumb{background:var(--color-scroll);border-radius:8px}
+
+@media (min-width:768px){
+  .chat-app{max-width:420px}
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.chat-container {
+    width: 400px;
+    height: 700px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.chat-header {
+    background-color: #075e54;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-info h3 {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.group-info {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background-color: #e5ddd5;
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%239C92AC' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+}
+
+.message {
+    margin-bottom: 15px;
+    padding: 8px 12px;
+    border-radius: 7.5px;
+    max-width: 80%;
+    word-wrap: break-word;
+}
+
+.message.anonymous {
+    background-color: #ffffff;
+    align-self: flex-start;
+    border-top-left-radius: 0;
+}
+
+.message.user {
+    background-color: #dcf8c6;
+    align-self: flex-end;
+    margin-left: auto;
+    border-top-right-radius: 0;
+}
+
+.message-header {
+    font-weight: bold;
+    font-size: 13px;
+    margin-bottom: 4px;
+    color: #075e54;
+}
+
+.message-time {
+    font-size: 11px;
+    color: #667781;
+    text-align: right;
+    margin-top: 5px;
+}
+
+.chat-input {
+    padding: 15px;
+    background-color: #f0f0f0;
+    display: flex;
+    gap: 10px;
+}
+
+#messageInput {
+    flex: 1;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 20px;
+    outline: none;
+    font-size: 14px;
+}
+
+#sendButton {
+    background-color: #075e54;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#sendButton:hover {
+    background-color: #128c7e;
+}
